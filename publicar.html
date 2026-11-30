@@ -96,8 +96,8 @@ const MODELO = `<!DOCTYPE html>
   
 
   <title>ganzine.pdf</title>
-  <link rel="stylesheet" href="style.css">
-<link rel="icon" href="images/icone1.png">
+  <link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../images/icone1.png">
 </head>
 <body>
   <!-- O CABEÇÃO -- Header -->
@@ -201,7 +201,7 @@ const MODELO = `<!DOCTYPE html>
 
 
 </body>
-<script src="script.js"><\/script>
+<script src="../script.js"><\/script>
 </html>`;
 
 const $ = (id) => document.getElementById(id);
@@ -262,7 +262,9 @@ try { $("token").value = sessionStorage.getItem("gz_token") || ""; } catch (e) {
 $("btn-anteprima").addEventListener("click", () => {
   try {
     let html = gerarHtml();
-    // na prévia, o style.css (mesma pasta) carrega normalmente
+    // na prévia, simula a pasta artigos/ para o CSS e as imagens carregarem
+    const base = new URL("artigos/", location.href).href;
+    html = html.replace("<head>", `<head>\n  <base href="${base}">`);
     const blob = new Blob([html], { type: "text/html" });
     window.open(URL.createObjectURL(blob), "_blank");
     estado("");
@@ -282,7 +284,7 @@ $("btn-pubblica").addEventListener("click", async () => {
     try { sessionStorage.setItem("gz_token", token); } catch (e) {}
 
     const filename = `articolo-${slug}.html`;
-    if (!confirm(`Publicar "${filename}" em ${owner}/${repo} (${branch})?\nSe o arquivo já existir, será substituído.`)) return;
+    if (!confirm(`Publicar "artigos/${filename}" em ${owner}/${repo} (${branch})?\nSe o arquivo já existir, será substituído.`)) return;
 
     estado("Enviando...");
     const res = await fetch(
@@ -302,7 +304,7 @@ $("btn-pubblica").addEventListener("click", async () => {
       }
     );
     if (res.status === 204) {
-      estado(`Enviado! O workflow está criando ${filename}.\nEm 1-2 minutos: https://${owner}.github.io/${repo}/${filename}`);
+      estado(`Enviado! O workflow está criando ${filename}.\nEm 1-2 minutos: https://${owner}.github.io/${repo}/artigos/${filename}`);
     } else {
       let detalhe = "";
       try { detalhe = (await res.json()).message || ""; } catch (e) {}
