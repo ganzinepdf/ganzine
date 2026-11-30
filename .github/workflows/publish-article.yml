@@ -1,0 +1,58 @@
+name: Publicar articolo
+
+on:
+  workflow_dispatch:
+    inputs:
+      filename:
+        description: "Nome do arquivo (articolo-xxx.html)"
+        required: true
+        type: string
+      content_b64:
+        description: "Conteúdo HTML em base64"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-article
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Criar arquivo do artigo
+        env:
+          FILENAME: ${{ inputs.filename }}
+          CONTENT_B64: ${{ inputs.content_b64 }}
+        run: |
+          # só aceita articolo-<letras/números/hífen>.html na raiz
+          if ! [[ "$FILENAME" =~ ^articolo-[a-z0-9-]+\.html$ ]]; then
+            echo "Nome de arquivo inválido: $FILENAME" >&2
+            exit 1
+          fi
+          printf '%s' "$CONTENT_B64" | base64 -d > "$FILENAME"
+          if ! grep -q 'class="janela-corpo"' "$FILENAME"; then
+            echo "Conteúdo não parece um artigo válido." >&2
+            rm -f "$FILENAME"
+            exit 1
+          fi
+
+      - name: Commit e push
+        env:
+          FILENAME: ${{ inputs.filename }}
+        run: |
+          git config user.name "ganzine-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add "$FILENAME"
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteração."
+            exit 0
+          fi
+          git commit -m "Publica $FILENAME"
+          git push
