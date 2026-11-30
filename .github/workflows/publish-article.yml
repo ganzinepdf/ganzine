@@ -1,317 +1,59 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.1">
-  <meta name="robots" content="noindex">
-  <title>ganzine.pdf · publicar</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="images/icone1.png">
-  <style>
-    .campo { display: block; margin: 0 0 1.2rem; font-weight: 600; }
-    .campo small { display: block; font-weight: 400; opacity: .75; }
-    .campo input, .campo textarea {
-      display: block; width: 100%; box-sizing: border-box; margin-top: .35rem;
-      padding: .6rem .8rem; font: inherit; color: var(--tinta); background: #fff;
-      border: 3px solid var(--tinta); border-radius: 12px;
-    }
-    .campo textarea { min-height: 18rem; resize: vertical; }
-    .linha { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
-    @media (max-width: 640px) { .linha { grid-template-columns: 1fr; } }
-    .botoes { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
-    button.botao { cursor: pointer; font-family: inherit; font-size: 1rem; }
-    #estado { margin-top: 1.2rem; font-weight: 600; white-space: pre-wrap; }
-    details { margin-bottom: 1.5rem; }
-    summary { cursor: pointer; font-weight: 600; }
-  </style>
-</head>
-<body>
-  <header class="cabecalho">
-    <a class="logo" href="https://ganzinepdf.github.io/ganzine/">ganzine<span>.pdf</span></a>
-    <nav class="menu"><a href="#form">Publicar articolo</a></nav>
-    <div class="progresso"></div>
-  </header>
+name: Publicar articolo
 
-  <main>
-    <section id="inicio">
-      <div class="janela">
-        <div class="janela-barra"><i></i><i></i><i></i> publicar.html</div>
-        <div class="janela-corpo" id="form">
-          <h2>Nuovo articolo</h2>
+on:
+  workflow_dispatch:
+    inputs:
+      filename:
+        description: "Nome do arquivo (articolo-xxx.html)"
+        required: true
+        type: string
+      content_b64:
+        description: "Conteúdo HTML em base64"
+        required: true
+        type: string
 
-          <details>
-            <summary>Configurazione GitHub</summary>
-            <br>
-            <div class="linha">
-              <label class="campo">Utente / organizzazione
-                <input id="owner" value="ganzinepdf" autocomplete="off">
-              </label>
-              <label class="campo">Repositorio
-                <input id="repo" value="ganzine" autocomplete="off">
-              </label>
-              <label class="campo">Branch
-                <input id="branch" value="main" autocomplete="off">
-              </label>
-            </div>
-            <label class="campo">Token GitHub
-              <small>Fine-grained token só deste repositório, permissão "Actions: Read and write". Fica apenas na aba do navegador (sessionStorage).</small>
-              <input id="token" type="password" autocomplete="off" placeholder="github_pat_...">
-            </label>
-          </details>
+permissions:
+  contents: write
 
-          <label class="campo">Titolo
-            <input id="titolo" autocomplete="off">
-          </label>
-          <label class="campo">Autore
-            <input id="autore" autocomplete="off">
-          </label>
-          <label class="campo">Nome do arquivo
-            <small>Gerado a partir do título. O arquivo será salvo como articolo-&lt;nome&gt;.html</small>
-            <input id="slug" autocomplete="off">
-          </label>
-          <label class="campo">Testo
-            <small>Deixe uma linha em branco entre os parágrafos.</small>
-            <textarea id="testo"></textarea>
-          </label>
+concurrency:
+  group: publish-article
+  cancel-in-progress: false
 
-          <div class="botoes">
-            <button class="botao" type="button" id="btn-anteprima">Anteprima</button>
-            <button class="botao" type="button" id="btn-pubblica" style="background: var(--rosa); color: var(--papel);">Pubblica</button>
-          </div>
-          <div id="estado" role="status"></div>
-        </div>
-      </div>
-    </section>
-  </main>
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-  <footer>ganzine.pdf · per e dagli alunni</footer>
+      - name: Criar arquivo do artigo
+        env:
+          FILENAME: ${{ inputs.filename }}
+          CONTENT_B64: ${{ inputs.content_b64 }}
+        run: |
+          # só aceita articolo-<letras/números/hífen>.html na raiz
+          if ! [[ "$FILENAME" =~ ^articolo-[a-z0-9-]+\.html$ ]]; then
+            echo "Nome de arquivo inválido: $FILENAME" >&2
+            exit 1
+          fi
+          mkdir -p artigos
+          printf '%s' "$CONTENT_B64" | base64 -d > "artigos/$FILENAME"
+          if ! grep -q 'class="janela-corpo"' "artigos/$FILENAME"; then
+            echo "Conteúdo não parece um artigo válido." >&2
+            rm -f "artigos/$FILENAME"
+            exit 1
+          fi
 
-<script>
-/* Modelo do artigo: idêntico ao original. Só mudam TITOLO, AUTORE e TESTO. */
-const MODELO = `<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.1">
-  
-
-  <title>ganzine.pdf</title>
-  <link rel="stylesheet" href="../style.css">
-<link rel="icon" href="../images/icone1.png">
-</head>
-<body>
-  <!-- O CABEÇÃO -- Header -->
-
-  <header class="cabecalho">
-    <a class="logo" href="https://ganzinepdf.github.io/ganzine/">ganzine<span>.pdf</span></a>
-    <nav class="menu">
-      <a href="#inicio">Inizio</a>
-      <a href="#edicao">Edizione</a>
-      <a href="#materias">Articoli</a>
-      <a href="#equipe">Team</a>
-      <a href="#participe">Incriversi</a>
-      <a href="https://www.artearezzo.it" target="_blank">Nostra Scuola</a>
-    </nav>
-    <div class="progresso"></div>
-  </header>
-
-
-  <!-- Caixa de Texto Titulo no primeiro Setor !-->
-  
-  <main>
-    <section id="inicio">
-      <div class="janela">
-        <div class="janela-barra"><i></i><i></i><i></i> ganzine.pdf</div>
-        <div class="janela-corpo">
-          <h2>{{TITOLO}}</h2>
-          <br>
-          <span style="color: var(--rosa)">{{AUTORE}}</span>
-             <div style="max-width: 40rem;">  {{TESTO}}
-       </div>
-          <br>
-      
-         
-        </div>
-      </div>
-    </section>
-
- <!-- O Resto dos trem sobre a edição atual!-->
-
-
-
-
-<!-- A EQUIPE -->
-
-
-    <section id="equipe">
-      <div class="conteudo">
-        <h2>Redazione</h2>
-        <p>Chi siamo.</p>
-        <ul class="equipe-lista">
-          <li><strong>Pietro Palumbo</strong>Redazione Artistica -- 4D2</li>
-          <li><strong>Davide Fontana</strong>Multimedia -- 4M1</li>
-          <li><strong>Anthea Maddiona</strong>News -- 4FIG1</li>
-          <li><strong>Diana Bolognesi</strong>Interviste -- 4ARC</li>
-          
-          <li><strong>Davide Parlanti</strong>Redazione Artistica -- 4FIG</li>
-          <li><strong>Bernardo Vignoli</strong>IT e Social Media -- 4BRC1</li>
-
-          <li><strong>Rosa Iannaccio</strong>Multimedia -- 4D2<p style="font-size: smaller;"></p></li>
-          <li><strong>Pietro Mancinelli</strong>Interviste -- 5BRC1</li>
-
-          <li><strong>Mori Marta</strong>Redazione Artistica -- 2D2<p style="font-size: smaller;"></p></li>
-          <li><strong>Rajna Sinanrrapaj</strong>Grafica -- 2D1GS</li>
-          <li><strong>Irene Rossi</strong>Multimedia -- 5BRC1</li>
-          <li><strong>Maria Francesca Pecorelli</strong>Interviste -- 5BRC1</li>
-
-          <li><strong>Ludovico Proietti</strong>Fotografia -- 3M1<p style="font-size: smaller;"></p></li>
-          <li><strong>Alessio Mencaroni</strong>Media Digital -- 4FIG1</li>
-          <li><strong>Geremia Dei</strong>Multimedia -- 1LCV2</li>
-          <li><strong>Riccardo Minciotti</strong>News -- 3BRC1</li>
-          
-          <li><strong>Irene Puopolo</strong>Intervista -- 3BRC<p style="font-size: smaller;"></p></li>
-          <li><strong>Giulia Abate</strong>Interviste -- 3BRC</li>
-          <li><strong>Chiara Materazzi</strong>Multimedia -- 3BRC</li>
-          <li><strong>Alissa Cazzanti</strong>News -- 4D2</li>
-          
-            <li><strong>Melissa Quarata</strong>Redazione Artistica -- 5D1CS<p style="font-size: smaller;"></p></li>
-          <li><strong>Samuele Zanchi</strong>Redazione Artistica -- 3FIG2</li>
-          <li><strong>Andrea Nofri</strong>Redazione Artistica -- 4M1</li>
-          <li><strong>Giuggi Scricciolo</strong>Redazione Artistica -- 2M1</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="participe">
-      <div class="conteudo">
-        <h2>Inscriviti</h2>
-        <p>Vuoi vedere un tuo articolo, arte o foto nella prossima edizione? Inviaci una mail tramite il tasto sotto.      
-          <br><br><a class="botao" target="_blank" href="https://gforms.app/p/eqbQAuj">Inviare mia idea</a>
-      </div>
-    </section>
-  </main>
-<!-- Pack do Rodapézinho -->
-  <footer>ganzine.pdf · per e dagli alunni
-    <br><br>
-    <article class="final">
-    ✉️redazione.ganzine@gmail.com · <a target="_blank" href="https://www.instagram.com/ganzine.pdf" style="color: #fff8fb;">@ganzine.pdf</a>📸 </article>
-  </footer>
-
-
-
-
-</body>
-<script src="../script.js"><\/script>
-</html>`;
-
-const $ = (id) => document.getElementById(id);
-const WORKFLOW = "publish-article.yml";
-
-function esc(s) {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
-
-function slugify(s) {
-  return s.toLowerCase()
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
-}
-
-function testoToHtml(raw) {
-  return raw.replace(/\r\n/g, "\n").trim().split(/\n\s*\n/)
-    .map(p => esc(p.trim()).replace(/\n/g, " "))
-    .filter(Boolean)
-    .join(" <br>\n");
-}
-
-function gerarHtml() {
-  const titolo = $("titolo").value.trim();
-  const autore = $("autore").value.trim();
-  const testo = $("testo").value;
-  if (!titolo || !autore || !testo.trim()) {
-    throw new Error("Preencha título, autor e texto.");
-  }
-  // função como replacer: evita interpretar "$&" etc. no texto do usuário
-  return MODELO
-    .replace("{{TITOLO}}", () => esc(titolo))
-    .replace("{{AUTORE}}", () => esc(autore))
-    .replace("{{TESTO}}", () => testoToHtml(testo));
-}
-
-function toBase64(str) {
-  const bytes = new TextEncoder().encode(str);
-  let bin = "";
-  for (let i = 0; i < bytes.length; i += 0x8000) {
-    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-  }
-  return btoa(bin);
-}
-
-function estado(msg) { $("estado").textContent = msg; }
-
-// slug automático (até o usuário editar à mão)
-let slugManual = false;
-$("slug").addEventListener("input", () => { slugManual = true; });
-$("titolo").addEventListener("input", () => {
-  if (!slugManual) $("slug").value = slugify($("titolo").value);
-});
-
-// token só na sessão
-try { $("token").value = sessionStorage.getItem("gz_token") || ""; } catch (e) {}
-
-$("btn-anteprima").addEventListener("click", () => {
-  try {
-    let html = gerarHtml();
-    // na prévia, simula a pasta artigos/ para o CSS e as imagens carregarem
-    const base = new URL("artigos/", location.href).href;
-    html = html.replace("<head>", `<head>\n  <base href="${base}">`);
-    const blob = new Blob([html], { type: "text/html" });
-    window.open(URL.createObjectURL(blob), "_blank");
-    estado("");
-  } catch (e) { estado(e.message); }
-});
-
-$("btn-pubblica").addEventListener("click", async () => {
-  try {
-    const html = gerarHtml();
-    const slug = slugify($("slug").value);
-    if (!slug) throw new Error("Nome do arquivo inválido.");
-    const token = $("token").value.trim();
-    const owner = $("owner").value.trim();
-    const repo = $("repo").value.trim();
-    const branch = $("branch").value.trim() || "main";
-    if (!token || !owner || !repo) throw new Error("Abra 'Configurazione GitHub' e preencha token, utente e repositório.");
-    try { sessionStorage.setItem("gz_token", token); } catch (e) {}
-
-    const filename = `articolo-${slug}.html`;
-    if (!confirm(`Publicar "artigos/${filename}" em ${owner}/${repo} (${branch})?\nSe o arquivo já existir, será substituído.`)) return;
-
-    estado("Enviando...");
-    const res = await fetch(
-      `https://api.github.com/repos/${owner}/${repo}/actions/workflows/${WORKFLOW}/dispatches`,
-      {
-        method: "POST",
-        headers: {
-          "Accept": "application/vnd.github+json",
-          "Authorization": `Bearer ${token}`,
-          "X-GitHub-Api-Version": "2022-11-28",
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          ref: branch,
-          inputs: { filename, content_b64: toBase64(html) }
-        })
-      }
-    );
-    if (res.status === 204) {
-      estado(`Enviado! O workflow está criando ${filename}.\nEm 1-2 minutos: https://${owner}.github.io/${repo}/artigos/${filename}`);
-    } else {
-      let detalhe = "";
-      try { detalhe = (await res.json()).message || ""; } catch (e) {}
-      throw new Error(`GitHub respondeu ${res.status}. ${detalhe}`);
-    }
-  } catch (e) { estado("Erro: " + e.message); }
-});
-</script>
-</body>
-</html>
+      - name: Commit e push
+        env:
+          FILENAME: ${{ inputs.filename }}
+        run: |
+          git config user.name "ganzine-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add "artigos/$FILENAME"
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteração."
+            exit 0
+          fi
+          git commit -m "Publica $FILENAME"
+          git push
