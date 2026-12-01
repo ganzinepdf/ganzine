@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.1">
   
 
+<script src="script.js"></script>
   <title>ganzine.pdf</title>
   <link rel="stylesheet" href="style.css">
 <link rel="icon" href="images/icone.png">
@@ -19,7 +20,7 @@
       <a href="#edicao">Edizione</a>
       <a href="#materias">Articoli</a>
       <a href="#equipe">Team</a>
-         <a onclick="openForm()">Accedi</a>
+      <a onclick="openForm()">Accedi</a>
       <a href="#participe">Incriversi</a>
       <a href="https://www.artearezzo.it" target="_blank">Nostra Scuola</a>
     </nav>
@@ -45,7 +46,9 @@
 </div>
   
   <main>
-    <section id="inicio">
+    <div>
+      <img src='images/fabbri' style='width:100%; height:auto; z-index: 1;'>
+    <section style='width:100%; height:auto; z-index: 2;' id="inicio">
       <div class="janela">
         <div class="janela-barra"><i></i><i></i><i></i> ganzine.pdf</div>
         <div class="janela-corpo">
@@ -55,6 +58,7 @@
     
           <a class="botao" href="#edicao">Ultima Edizione</a>
         </div>
+      </div>
       </div>
     </section>
 
@@ -106,6 +110,19 @@
           <p> Ecco tutte le info sul Campionato Nazionale & Olimpiadi di Storia dell'Arte </p>
             <button class="botao"><a target="_blank" href="https://ganzinepdf.github.io/ganzine/olim27.html"  style="color: #fff8fb; text-decoration: none;">Apri qui</a></button>
           </article>
+        <article class="materia">
+                 <h3>Assemblea Halloween</h3>
+          <small>Team News -- Alessio Mencaroni</small>
+          <p> Ecco le notizie sulla festa dell'Assemblea di Halloween </p>
+            <button class="botao"><a target="_blank" href="https://ganzinepdf.github.io/ganzine/hallocream.html"  style="color: #fff8fb; text-decoration: none;">Apri qui</a></button>
+          </article>
+                <article class="materia">
+                 <h3>Mikhail Andropov e l'evacuazione</h3>
+          <small>Team News -- Geremia Dei</small>
+          <p> Mikhail Andropov, monarca del Misoginistan, scatenò panica in 300 instituti italiani. Ecco il commento di Geremia Dei sul Mister Malvaggio.</p>
+            <button class="botao"><a target="_blank" href="https://ganzinepdf.github.io/ganzine/evacuation.html"  style="color: #fff8fb; text-decoration: none;">Apri qui</a></button>
+          </article>
+
        <!-- <article class="materia">
           <h3>Articolo 2</h3>
           <small>Davide Parlanti </small>
@@ -119,32 +136,7 @@
       </div> !-->
     </section>
 <!-- A EQUIPE -->
-<section id="edicao">
-  
-  <!-- MÚSICA -->
 
-  <div class="grid" style=' border-radius: 5%;'>
-    <article class="musica">
-        <div class="album-container">
-
-  <img id='musica1p'
-    src="images/paistropical.jpg"
-    alt="Copertina"
-    class="capa-album"
-  >
-</div>
-      
-      <span class="tag">Musica Brasiliana</span>
-      <h3>País Tropical</h3>
-      <div class="artista">Jorge Ben Jor · 1969</div>
-      <p>Un classico del samba brasiliano. Jorge Ben Jor ci presenta lo spirito di vivere in un paese tropicale.</p>
-      <div class="estrelas">★★★★★</div>
-      <a class="botao" target="_blank" href="https://youtu.be/qkdbFsSIGSI?si=hcoTvBXCsxFe0r92">Ascoltare adesso →</a>
-      <div class="recomendado">Consigliato da: Bernardo Vignoli, 4BRC1</div>
-    </article>
-  </div>
-
-</section>
 
     <section id="equipe">
       <div class="conteudo">
@@ -205,67 +197,5 @@
 
 
 </body>
-  <style>
-     .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 22px;
-        
-      
-      align-content: center;
-      justify-content: center; 
-  }
-    .album-container{
-     
-      display: flex;
-      align-content: center;
-      justify-content: center; 
-      
-     
-      
-    }
-      .musica {
-    background: linear-gradient(160deg, #1d1b2e, #3a2a5c);
-    color: #fff;
-    border-radius: var(--raio);
-    padding: 22px;
-    box-shadow: var(--sombra);
-    text-align: center;
-    transition: transform .25s;
-            width: 18rem;
-      height: auto;
-        
-  }
-  .musica:hover { transform: translateY(-6px); }
-  .vinil {
-    width: 150px; height: 150px; margin: 0 auto 18px;
-    border-radius: 50%;
-    background:
-      radial-gradient(circle, var(--destaque) 0 22%, #111 23% 26%, transparent 27%),
-      repeating-radial-gradient(circle, #111 0 3px, #222 4px 5px);
-    box-shadow: 0 8px 24px rgba(0,0,0,.5);
-    animation: girar 8s linear infinite;
-    animation-play-state: paused;
-    z-index: 2;
-  }
-      :root {
-    --bg: #f6f3ee;
-    --texto: #1f1d1a;
-    --suave: #6b655c;
-    --destaque: #c8322b;
-    --card: #ffffff;
-    --borda: #e4ded3;
-    --raio: 14px;
-    --sombra: 0 6px 20px rgba(0,0,0,.08);
-  }
-  .musica:hover .vinil { animation-play-state: running; }
-  @keyframes girar { to { transform: rotate(360deg); } }
-  .musica .tag { color: #ffb3ae; }
-  .musica h3 { font-size: 1.2rem; margin: 6px 0 2px; }
-  .musica .artista { color: #cfc8e6; font-family: system-ui, sans-serif; font-size: .9rem; }
-  .musica p { font-size: .9rem; margin: 12px 0; color: #e6e1f5; }
-  .musica .ler-mais { color: #ffb3ae; }
-
-  </style>
 <script src="script.js"></script>
 </html>
