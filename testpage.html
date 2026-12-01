@@ -8,7 +8,7 @@
 <script src="script.js">
   const accedi = document.getElementById('Accedi');
 
-function openForm() {
+function openForm1() {
     if (accedi.style.display === 'none') {
       accedi.style.display = 'block';
     } else {
@@ -29,7 +29,7 @@ function openForm() {
       <a href="#edicao">Edizione</a>
       <a href="#materias">Articoli</a>
       <a href="#equipe">Team</a>
-      <a onclick="openForm()">Accedi</a>
+      <a onclick="openForm1()">Accedi</a>
       <a href="#participe">Incriversi</a>
       <a href="https://www.artearezzo.it" target="_blank">Nostra Scuola</a>
     </nav>
@@ -55,9 +55,11 @@ function openForm() {
 </div>
   
   <main>
-    <div>
-      <img id='capa' src='images/fabbri.jpg' >
+  
+      
     <section style='width:100%; height:auto; z-index: 1;display: block;' id="inicio">
+      
+      <img id='capa' src='images/fabbri.jpg' >
       <div class="janela" style='width:100%; height:auto; z-index: 2; position: absolute;'>
         <div class="janela-barra"><i></i><i></i><i></i> ganzine.pdf</div>
         <div class="janela-corpo">
@@ -68,7 +70,7 @@ function openForm() {
           <a class="botao" href="#edicao">Ultima Edizione</a>
         </div>
       </div>
-      </div>
+    
     </section>
 
  <!-- O Resto dos trem sobre a edição atual!-->
