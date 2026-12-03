@@ -18,14 +18,14 @@ window.addEventListener("scroll", aoRolar, { passive: true });
 window.addEventListener("resize", aoRolar);
 aoRolar();
 
-const accedi = document.getElementById('Accedi');
 
-function openForm() {
-    if (accedi.style.display === 'none') {
-      accedi.style.display = 'block';
-    } else {
-      accedi.style.display = 'none';
-    }
+function show() {
+  var x = document.getElementById("Accedi");
+  if (x.style.display === "none") {
+    x.style.display = "block";
+  } else {
+    x.style.display = "none";
+  }
 }
 
 let usuarios = {
@@ -34,7 +34,7 @@ let usuarios = {
 
     "Davide": "elcap0",
   "Yottachoppa":"BKdonald's",
-  "Vannacci Rosa", "tru3cap0",
+  "Vannacci Rosa": "tru3cap0",
 
   
 }
