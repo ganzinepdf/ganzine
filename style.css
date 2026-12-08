@@ -11,6 +11,7 @@
       width: 18rem;
       height: auto;
   }
+
   .musica:hover { transform: translateY(-6px); }
   .vinil {
     width: 150px; height: 150px; margin: 0 auto 18px;
@@ -44,7 +45,7 @@ text-decoration: none;
 :root {
 --papel: #fff8fb;
 --rosa: #ff2f97;
---lilas: #4895ee;
+--lilas: #2f97ff;
 --manteiga: #d9b823;
 --tinta: #2b1b4a;
 --altura-header: 64px;
@@ -61,7 +62,7 @@ max-width: 37rem;
     height: auto;
     display: block;
 }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--altura-header) + 12px); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--altura-header) + 12px); scrollbar-color: var(--lilas) var(--tinta); }
 body {
 margin: 0;
 font-family: var(--texto);
