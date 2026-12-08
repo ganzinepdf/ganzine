@@ -123,7 +123,13 @@ h3 { font-size: 1.4rem; }
 p { max-width: 62ch; margin: 0 0 1rem; }
 
 /* Início: a janela de arquivo */
-#inicio { background: var(--rosa); }
+#inicio {
+    background-image: url("images/fundo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
 .janela {
 max-width: 44rem;
 margin: 0 auto;
