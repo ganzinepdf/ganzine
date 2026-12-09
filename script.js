@@ -2,6 +2,19 @@ const barra = document.querySelector(".progresso");
 const links = document.querySelectorAll(".menu a");
 const secoes = [...document.querySelectorAll("main section")];
 
+ // ler mais.
+var texto;
+  function show1(texto) {
+
+  var m = document.getElementById(texto);
+
+  if (m.style.display === "none") {
+    m.style.display = "block";
+  } else {
+    m.style.display = "none";
+  }
+}
+
 function aoRolar() {
   // barra de progresso de leitura
   const total = document.documentElement.scrollHeight - window.innerHeight;
