@@ -255,7 +255,7 @@ html { scroll-behavior: auto; }
  padding:2%;
  box-shadow: 5px 5px 0 var(--tinta);
  max-width: 11rem;
- 
+ z-index: 0;
 }
 
 #caixa {
