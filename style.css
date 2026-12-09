@@ -19,7 +19,7 @@
   margin: 0 auto;
 
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(autofit, minmax(0, 1fr));
   justify-content: center;
   gap: 1.5rem;
 }
