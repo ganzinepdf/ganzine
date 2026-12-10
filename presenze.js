@@ -3,7 +3,7 @@
 (function () {
   /* ---------- Dados ---------- */
   var CHAVE = "ganzine_presenze_v1";
-var API_URL = "https://script.google.com/macros/library/d/1kR4O1K5mMbiqaS3pTmPH3sRelHib5pwEZ5W8jwwKuepy2NQbpYRrBH7Y/1";
+var API_URL = "https://script.google.com/macros/s/AKfycbz9UzJKCZmbGoKwE4ij620uUyJAr9b0bzt-4G5LkcqO6-iH2vKFKhEl_sOFIrHXr8hE/exec";
   var EQUIPE_PADRAO = [
     ["Pietro Palumbo", "Redazione Artistica -- 4D2"],
     ["Davide Fontana", "Multimedia -- 4M1"],
