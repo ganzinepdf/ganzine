@@ -3,7 +3,7 @@
 (function () {
   /* ---------- Dados ---------- */
   var CHAVE = "ganzine_presenze_v1";
-
+var API_URL = "https://script.google.com/macros/library/d/1kR4O1K5mMbiqaS3pTmPH3sRelHib5pwEZ5W8jwwKuepy2NQbpYRrBH7Y/1";
   var EQUIPE_PADRAO = [
     ["Pietro Palumbo", "Redazione Artistica -- 4D2"],
     ["Davide Fontana", "Multimedia -- 4M1"],
@@ -30,6 +30,45 @@
     ["Andrea Nofri", "Redazione Artistica -- 4M1"],
     ["Giuggi Scricciolo", "Redazione Artistica -- 2M1"]
   ];
+
+async function carregarDaNuvem() {
+  try {
+    var resposta = await fetch(API_URL);
+    if (!resposta.ok) throw new Error("Erro ao carregar");
+
+    var remoto = await resposta.json();
+
+    if (remoto && Array.isArray(remoto.equipe) && remoto.presenze) {
+      dados = remoto;
+      gravar();
+      carregarDia();
+      renderizarTudo();
+      dizer("Dados carregados da nuvem ✔");
+    }
+  } catch (e) {
+    dizer("Erro ao carregar os dados da nuvem.");
+  }
+}
+
+async function salvarNaNuvem() {
+  try {
+    var resposta = await fetch(API_URL, {
+      method: "POST",
+      body: JSON.stringify(dados)
+    });
+
+    var resultado = await resposta.json();
+
+    if (!resultado.success) throw new Error("Erro ao guardar");
+
+    dizer("Dados sincronizados com Google Sheets ✔");
+    return true;
+
+  } catch (e) {
+    dizer("Erro ao sincronizar com Google Sheets.");
+    return false;
+  }
+}
 
   function equipePadrao() {
     return EQUIPE_PADRAO.map(function (m, i) {
@@ -306,21 +345,28 @@
   }
 
   /* ---------- Ações ---------- */
-  function salvar() {
-    dados.presenze[dataAtual] = {
-      salvoEm: new Date().toISOString(),
-      membros: dados.equipe.map(function (m) {
-        return { id: m.id, nome: m.nome, ruolo: m.ruolo, presente: presentes.has(m.id) };
-      })
-    };
-    var ok = gravar();
-    sujo = !ok;
-    dizer(ok
-      ? "Chiamata del " + formatarCurto(dataAtual) + " salvata ✔"
-      : "Impossibile salvare: il browser blocca la memoria locale (modalità privata?).");
-    renderizarTudo();
-  }
+ async function salvar() {
+  dados.presenze[dataAtual] = {
+    salvoEm: new Date().toISOString(),
+    membros: dados.equipe.map(function (m) {
+      return {
+        id: m.id,
+        nome: m.nome,
+        ruolo: m.ruolo,
+        presente: presentes.has(m.id)
+      };
+    })
+  };
 
+  gravar();
+  sujo = true;
+
+  var ok = await salvarNaNuvem();
+
+  sujo = !ok;
+
+  renderizarTudo();
+}
   function rimuoverMembro(m) {
     if (!confirm("Rimuovere " + m.nome + " dalla lista? Lo storico resta invariato.")) return;
     dados.equipe = dados.equipe.filter(function (x) { return x.id !== m.id; });
