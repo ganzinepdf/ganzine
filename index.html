@@ -52,29 +52,19 @@
         <div class="janela-barra"><i></i><i></i><i></i> ganzine.pdf</div>
         <div class="janela-corpo" style="margin-bottom: 0.2rem;">
         
-       
-
-<div class="canva-wrapper"
-     style="position:relative; width:100%; aspect-ratio:1.1952; overflow:hidden; border-radius:8px;">
-
-  <iframe
-    data-src="https://www.canva.com/design/DAHc8qG-KOI/Ou2eD2uBOd4K9CSti3MSYw/view?embed"
-    title="Ganzine countdown"
-    loading="lazy"
-    style="width:100%; height:100%; position:absolute; inset:0; border:0;"
-  ></iframe>
-
-</div>
-
-
-
+             <div style="position: relative; width: 100%; height: 0; padding-top: 83.6667%;
+ padding-bottom: 0; border:none; margin: none; overflow: hidden;
+ border-radius: 8px; will-change: transform;">
+  <iframe  style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
+    src="https://www.canva.com/design/DAHc8qG-KOI/Ou2eD2uBOd4K9CSti3MSYw/view?embed" >
+  </iframe>
 </div>
 
           <br>
           <!--<p>Ciao! Siamo la rivista Ganzine.pdf. Rivista fatta dagli alluni e per gli alunni del Liceo Piero della Francesca, qui gli studenti hanno piena libertà di esprimersi e condividere conoscenze...</p>
     !-->
           <div style="position:relative; justify-self: center; align-self: center;">
-          <a class="botao" style="position:relative; justify-self: center; align-self: center;"href="#edicao">Ultima Edizione</a> <br><br>
+          <a class="botao" style="position:relative; justify-self: center; align-self: center;"href="#edicao">Ultima Edizione</a>
           </div>
         </div>
       </div>
@@ -280,24 +270,5 @@ Hanno iniziato la loro carriera con uno stile acid jazz ... <a style="color: var
 
 
 </body>
-<script src="script.js"> 
-document.addEventListener("DOMContentLoaded", () => {
-  const iframe = document.querySelector(".canva-wrapper iframe");
-
-  if (!iframe) return;
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        iframe.src = iframe.dataset.src;
-        observer.disconnect();
-      }
-    });
-  }, {
-    rootMargin: "300px"
-  });
-
-  observer.observe(iframe);
-});
-</script>
+<script src="script.js"></script>
 </html>
