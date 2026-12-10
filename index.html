@@ -53,26 +53,19 @@
         <div class="janela-corpo" style="margin-bottom: 0.2rem;">
         
        
-<div id="canva-container" style="
-  width: 100%;
-  aspect-ratio: 1.1952;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #f5f5f5;
-">
+
+<div class="canva-wrapper"
+     style="position:relative; width:100%; aspect-ratio:1.1952; overflow:hidden; border-radius:8px;">
+
   <iframe
-    src="https://www.canva.com/design/DAHc8qG-KOI/Ou2eD2uBOd4K9CSti3MSYw/view?embed"
+    data-src="https://www.canva.com/design/DAHc8qG-KOI/Ou2eD2uBOd4K9CSti3MSYw/view?embed"
+    title="Ganzine countdown"
     loading="lazy"
-    title="Apresentação Canva"
-    scrolling="no"
-    style="
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    "
+    style="width:100%; height:100%; position:absolute; inset:0; border:0;"
   ></iframe>
+
 </div>
+
 
 
 </div>
@@ -287,5 +280,24 @@ Hanno iniziato la loro carriera con uno stile acid jazz ... <a style="color: var
 
 
 </body>
-<script src="script.js"></script>
+<script src="script.js"> 
+document.addEventListener("DOMContentLoaded", () => {
+  const iframe = document.querySelector(".canva-wrapper iframe");
+
+  if (!iframe) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        iframe.src = iframe.dataset.src;
+        observer.disconnect();
+      }
+    });
+  }, {
+    rootMargin: "300px"
+  });
+
+  observer.observe(iframe);
+});
+</script>
 </html>
